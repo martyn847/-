@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cs-orange: #FF9500;
+  --color-cs-orange-dim: #b36800;
+  --color-cs-dark: #0B0F12;
+  --color-cs-panel: #14181C;
+  --color-cs-panel-light: #1E2328;
+  --color-cs-text-gray: #9BA3AF;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Chakra Petch", sans-serif;
+}
+
+@layer utilities {
+  .text-gradient-silver {
+    @apply text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400;
+  }
+  .cs-border {
+    @apply border border-white/10;
+  }
+  .cs-card {
+    @apply bg-gradient-to-br from-[#1E2328] to-[#14181C] border border-white/10 shadow-lg backdrop-blur-sm transition-all duration-300;
+  }
+  .cs-card:hover {
+    @apply border-cs-orange/50 shadow-[0_0_15px_rgba(255,149,0,0.15)];
+  }
+}
