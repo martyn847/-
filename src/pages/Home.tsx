@@ -1,4 +1,5 @@
-import { Calendar, Flag, Zap, ExternalLink, Medal, Clock, Trophy, PlayCircle, Mic, Target, Crosshair, Check, ArrowRight } from 'lucide-react';
+import { Calendar, Flag, Zap, ExternalLink, Medal, Clock, Trophy, Check, ArrowRight, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Home() {
@@ -105,33 +106,8 @@ export default function Home() {
       </header>
 
       <div className="max-w-6xl mx-auto px-4 w-full flex flex-col gap-24 pb-24">
-        {/* Methodology */}
-        <section>
-          <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-6">
-            <div>
-              <h3 className="text-cs-orange text-sm font-bold uppercase tracking-[0.2em] mb-1">Моя Методологія</h3>
-              <h2 className="text-4xl md:text-5xl font-display font-bold text-white uppercase">МОДУЛІ НАВЧАННЯ</h2>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: PlayCircle, title: 'РОЗБІР ДЕМО', desc: 'Детальний аналіз ваших повторів для виявлення помилок та шкідливих звичок.' },
-              { icon: Mic, title: 'Live Тренування', desc: 'Зворотний зв\'язок в реальному часі під час матчів для миттєвого виправлення помилок.' },
-              { icon: Target, title: 'Командна Стратегія', desc: 'Тактичні схеми, планування виходів та розподіл ролей для команд.' },
-              { icon: Crosshair, title: 'Тренування Стрільби', desc: 'Індивідуальні програми тренування стрільби для вдосконалення механічних навичок.' }
-            ].map((mod, i) => (
-              <div key={i} className="cs-card p-8 rounded-lg group cursor-pointer relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-cs-orange/10 to-transparent"></div>
-                <div className="text-cs-text-gray group-hover:text-cs-orange mb-6 transition-colors">
-                  <mod.icon size={48} strokeWidth={1.5} />
-                </div>
-                <h4 className="text-xl font-bold font-display uppercase tracking-wide text-white mb-3 group-hover:text-cs-orange transition-colors">{mod.title}</h4>
-                <p className="text-cs-text-gray text-sm leading-relaxed">{mod.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* FAQ */}
+        <FaqSection />
 
         {/* Packages */}
         <section>
@@ -191,5 +167,82 @@ export default function Home() {
         </section>
       </div>
     </div>
+  );
+}
+
+const faqData = [
+  {
+    q: 'Як проходить перша сесія?',
+    a: 'На першій сесії я аналізую твій поточний рівень: переглядаю демо, оцінюю механіку, позиціювання та прийняття рішень. Після цього складаю індивідуальний план тренувань, адаптований під твої слабкі сторони та цілі.'
+  },
+  {
+    q: 'Який мінімальний ранг потрібен для початку тренувань?',
+    a: 'Обмежень по рангу немає. Я працюю з гравцями від Silver до Global Elite та Faceit Level 10. Програма тренувань повністю адаптується під твій поточний рівень та досвід.'
+  },
+  {
+    q: 'Скільки часу потрібно, щоб побачити результат?',
+    a: 'Більшість учнів помічають покращення вже після 2-3 сесій. Стабільне зростання рейтингу зазвичай починається через 2-4 тижні регулярних тренувань. Все залежить від твоєї залученості та виконання домашніх завдань.'
+  },
+  {
+    q: 'Чи тренуєш ти команди, а не лише соло гравців?',
+    a: 'Так, я працюю як з індивідуальними гравцями, так і з командами. Для команд доступні тактичні розбори, стратегії на картах, розподіл ролей та командні практики з live-фідбеком.'
+  },
+  {
+    q: 'Як відбувається оплата та бронювання?',
+    a: 'Після вибору пакету ти отримуєш посилання на оплату. Бронювання сесії відбувається через Discord - ми узгоджуємо зручний час. Оплата приймається перед початком кожної сесії або пакету.'
+  },
+  {
+    q: 'Що потрібно підготувати перед сесією?',
+    a: 'Для розбору демо - надішли посилання на матч або файл реплею. Для live-сесії - мати стабільний інтернет, мікрофон та Discord. Рекомендую також записати свої конкретні питання заздалегідь.'
+  },
+  {
+    q: 'Чи є підтримка між сесіями?',
+    a: 'У пакеті "Повне опанування" ти отримуєш постійну підтримку через Discord між сесіями. Для інших пакетів я надаю домашні завдання та рекомендації після кожної сесії, які допоможуть закріпити результат.'
+  },
+];
+
+function FaqItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-white/10 last:border-b-0">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between gap-4 py-6 text-left group cursor-pointer"
+      >
+        <span className="text-lg font-display font-bold text-white group-hover:text-cs-orange transition-colors">
+          {question}
+        </span>
+        <ChevronDown
+          size={22}
+          className={`text-cs-text-gray shrink-0 transition-transform duration-300 group-hover:text-cs-orange ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      <div
+        className={`grid transition-all duration-300 ease-in-out ${open ? 'grid-rows-[1fr] opacity-100 pb-6' : 'grid-rows-[0fr] opacity-0'}`}
+      >
+        <div className="overflow-hidden">
+          <p className="text-cs-text-gray leading-relaxed text-[15px]">{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section>
+      <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-6">
+        <div>
+          <h3 className="text-cs-orange text-sm font-bold uppercase tracking-[0.2em] mb-1">Відповіді на питання</h3>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-white uppercase">ЧАСТІ ЗАПИТАННЯ</h2>
+        </div>
+      </div>
+
+      <div className="cs-card rounded-lg p-2 md:p-8">
+        {faqData.map((item, i) => (
+          <FaqItem key={i} question={item.q} answer={item.a} />
+        ))}
+      </div>
+    </section>
   );
 }
