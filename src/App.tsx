@@ -10,6 +10,7 @@ import Home from './pages/Home';
 import Reviews from './pages/Reviews';
 import Settings from './pages/Settings';
 import Features from './pages/Features';
+import Results from './pages/Results';
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/features" element={<Features />} />
+            <Route path="/results" element={<Results />} />
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
