@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Reviews from './pages/Reviews';
 import Settings from './pages/Settings';
+import Features from './pages/Features';
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <main className="flex-grow flex flex-col relative z-10 w-full">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/features" element={<Features />} />
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>

@@ -8,6 +8,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Головна', path: '/' },
+    { name: 'Можливості', path: '/features' },
     { name: 'Відгуки', path: '/reviews' },
     { name: 'Налаштування', path: '/settings' },
   ];
